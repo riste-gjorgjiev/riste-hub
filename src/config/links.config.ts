@@ -11,7 +11,7 @@ export type VibeId = 'night' | 'day'
 
 export type SocialIcon = 'instagram' | 'github' | 'linkedin' | 'strava'
 
-export type UiIcon = 'moon' | 'sun' | 'leaf' | 'calendar'
+export type UiIcon = 'moon' | 'sun' | 'leaf' | 'calendar' | 'film'
 
 export interface VibeMode {
   id: VibeId
@@ -126,6 +126,19 @@ export const bookingCard = {
   ctaLabel: 'Open booking form',
   glow: '#7928CA',
   secondaryGlow: '#00E5FF',
+} satisfies DestinationCard
+
+/* -------------------------------------------------------------------------- */
+/* Kino — movie & TV discovery                                                */
+/* -------------------------------------------------------------------------- */
+
+export const projectCard = {
+  icon: 'film',
+  title: 'Kino — Movie & TV Discovery',
+  url: 'https://kino.riste-gjorgjiev.dev',
+  ctaLabel: 'kino.riste-gjorgjiev.dev',
+  glow: '#4F46E5',
+  secondaryGlow: '#E50914',
 } satisfies DestinationCard
 
 /* -------------------------------------------------------------------------- */

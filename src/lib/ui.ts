@@ -2,6 +2,7 @@ import {
   bookingCard,
   emailConfig,
   photographyCard,
+  projectCard,
   siteConfig,
   socialLinks,
   type DestinationCard,
@@ -122,18 +123,18 @@ function renderHeroCard(): string {
     </article>`
 }
 
-function renderBookingCard(card: DestinationCard): string {
+function renderDestinationCard(card: DestinationCard, delay: number, ariaNote: string): string {
   return `
     <article
       class="card destination-card card--accent reveal"
-      style="--delay: 180ms; --accent-a: ${esc(card.glow)}; --accent-b: ${esc(card.secondaryGlow ?? card.glow)}"
+      style="--delay: ${delay}ms; --accent-a: ${esc(card.glow)}; --accent-b: ${esc(card.secondaryGlow ?? card.glow)}"
       ${glowAttrs(card.glow, card.secondaryGlow)}
     >
       <a
         class="stretch-link"
         href="${esc(card.url)}"
         ${external}
-        aria-label="${esc(card.title)} (opens the booking form in a new tab)"
+        aria-label="${esc(card.title)} (${esc(ariaNote)})"
       ></a>
       <div class="card-body booking-body">
         <span class="destination-icon" style="--icon-glow: ${esc(card.glow)}" aria-hidden="true">${icons[card.icon]}</span>
@@ -249,7 +250,8 @@ export function renderPortal(initialVibe: VibeId): string {
         <div class="portal-grid">
           <section class="bento" aria-label="Featured destinations">
             ${renderHeroCard()}
-            ${renderBookingCard(bookingCard)}
+            ${renderDestinationCard(projectCard, 180, 'opens Kino in a new tab')}
+            ${renderDestinationCard(bookingCard, 220, 'opens the booking form in a new tab')}
           </section>
 
           ${renderLinkPortal()}

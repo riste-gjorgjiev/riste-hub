@@ -31,6 +31,9 @@ export const icons: Record<IconName, string> = {
   calendar: stroke(
     '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M8 2v4M16 2v4M3 10h18"/>',
   ),
+  film: stroke(
+    '<rect x="3.2" y="4.2" width="17.6" height="15.6" rx="2.4"/><path d="M8 4.2v15.6M16 4.2v15.6M3.2 9h4.8M16 9h4.8M3.2 15h4.8M16 15h4.8"/>',
+  ),
   mail: stroke(
     '<rect x="2.8" y="4.8" width="18.4" height="14.4" rx="3"/><path d="m4.5 7.2 6.4 5.1a1.8 1.8 0 0 0 2.2 0l6.4-5.1"/>',
   ),
